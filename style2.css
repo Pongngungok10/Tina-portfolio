@@ -1,0 +1,300 @@
+/*  FLEXBOX + RESPONSIVE DESIGN */
+
+/* CSS Variables */
+:root {
+    --primary-color: #ffe4ec;   /* 60% - light pink background */
+    --accent-color: #ff6fa5;    /* 30% - medium pink header/nav/footer */
+    --alert-color: #ff4d88;     /* 10% - bright pink for hover/buttons */
+
+    /* Alternate background colors for media queries */
+    --tablet-bg: #ffd6e8;
+    --desktop-bg: #fff0f5;
+}
+
+/* General Page Styling (Mobile First) */
+body {
+    background-color: var(--primary-color);
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* HEADER & NAVIGATION (Mobile first) */
+header {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+}
+
+/* Flexbox for nav — vertical on mobile */
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column; /* vertical menu on mobile */
+    align-items: center;
+    gap: 10px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+nav ul li a:hover {
+    background-color: var(--alert-color);
+}
+
+/* HERO SECTION */
+#hero {
+    padding: 40px 20px;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#hero h2 {
+    color: var(--accent-color);
+    font-family: "Georgia", serif;
+    font-size: 24px;
+}
+
+#hero h3 {
+    color: var(--alert-color);
+    font-family: "Georgia", serif;
+    font-size: 20px;
+}
+
+/* Responsive images */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ABOUT SECTION */
+#about {
+    padding: 40px 20px;
+    background-color: white;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+}
+
+#about p {
+    max-width: 700px;
+    margin: 10px auto;
+    font-size: 16px;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+/* SKILLS SECTION */
+#skills {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 25px;
+    padding: 20px;
+}
+
+.skill {
+    background-color: white;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.skill:hover {
+    transform: scale(1.05);
+}
+
+.skill img {
+    width: 60px;
+    height: 60px;
+}
+
+.skill p {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* CONTACT SECTION */
+#contact {
+    padding: 40px 20px;
+    text-align: center;
+    background-color: white;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#contact a {
+    color: var(--alert-color);
+    font-weight: bold;
+}
+
+#contact a:hover {
+    text-decoration: underline;
+}
+
+/* RESUME SECTION */
+#resume {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* BUTTONS */
+button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: var(--alert-color);
+    animation: pulse 0.6s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+/* FOOTER */
+footer {
+    background-color: var(--accent-color);
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+}
+
+/* EASTER EGG ANIMATION (HOVER OVER SITE TITLE) */
+@keyframes spinAndColor {
+    0% { transform: rotate(0deg); color: white; }
+    25% { transform: rotate(90deg); color: #8a2be2; }
+    50% { transform: rotate(180deg); color: var(--alert-color); }
+    75% { transform: rotate(270deg); color: #1e90ff; }
+    100% { transform: rotate(360deg); color: white; }
+}
+
+header h1:hover {
+    animation: spinAndColor 2s ease-in-out;
+    cursor: pointer;
+}
+
+/* MEDIA QUERIES */
+
+/* Tablet (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+    body {
+        background-color: var(--tablet-bg);
+        color: #222;
+    }
+
+    header {
+        padding: 25px 0;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    nav ul {
+        flex-direction: row;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    #skills ul {
+        justify-content: space-evenly;
+    }
+
+    button {
+        font-size: 18px;
+        padding: 14px 28px;
+    }
+
+    #skills li {
+        padding: 12px 18px;
+        font-size: 17px;
+    }
+}
+
+/* Desktop (Greater than 1024px) */
+@media (min-width: 1024px) {
+    body {
+        background-color: var(--desktop-bg);
+        color: #111;
+    }
+
+    header {
+        padding: 30px 0;
+    }
+
+    header h1 {
+        font-size: 36px;
+    }
+
+    nav ul {
+        flex-direction: row;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    #hero {
+        flex-direction: row;
+        text-align: left;
+    }
+
+    #hero p {
+        font-size: 18px;
+        max-width: 800px;
+        margin: 15px auto;
+    }
+
+    #skills ul {
+        justify-content: center;
+        gap: 20px;
+    }
+
+    #skills li {
+        font-size: 17px;
+        margin: 15px;
+        padding: 15px 25px;
+    }
+
+    footer {
+        font-size: 16px;
+    }
+}
+
